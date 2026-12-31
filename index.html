@@ -36,6 +36,7 @@ dialog{border:none;padding:0;border-radius:25px;box-shadow:0 25px 100px #001c4e7
 .mobile-bottom{display:none}
 @media(max-width:920px){nav{display:none}.head{height:65px}.menu{display:block;margin-left:auto}.head .cta{display:none}header.open nav{display:flex;position:absolute;left:0;right:0;top:64px;background:white;flex-direction:column;padding:18px 25px;gap:16px;box-shadow:0 20px 20px #001a3d15}.hero-mark{opacity:.23;right:0}.hero-content{max-width:100%}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.strip{grid-template-columns:1fr}}
 @media(max-width:600px){body{padding-bottom:66px}.wrap{width:calc(100% - 26px)}.head{gap:10px}.brand{font-size:21px}.brand img{width:42px;height:42px}.hero{margin:14px auto 20px;padding:31px 23px 29px;min-height:310px;border-radius:24px}.hero h1{font-size:34px;line-height:1.1}.hero p{font-size:14px;line-height:1.6;max-width:300px}.hero-mark{width:180px;right:-36px;bottom:-23px;opacity:.22}.hero-buttons{flex-direction:column;align-items:stretch;max-width:260px}.hero-buttons button,.hero-buttons a{text-align:center}.search-row{margin-bottom:15px}.search-row>span{display:none}.tabs{flex-wrap:nowrap;overflow:auto;padding-bottom:4px;scrollbar-width:none}.tab{flex:none;padding:10px 13px;font-size:12px}.section-title h2{font-size:23px}.section-title p{font-size:12px}.cards{grid-template-columns:1fr;gap:12px}.card{min-height:195px;padding:15px;border-radius:18px}.appico{width:76px;height:76px}.card h3{font-size:17px}.card p{margin:10px 0}.beta-banner{margin:27px 0 19px;padding:25px 20px;display:block}.beta-banner h2{font-size:25px}.beta-banner button{margin-top:16px;width:100%}.feature{padding:13px}.strip{gap:10px;margin-bottom:30px}.foot{display:block;text-align:center}.foot>*{display:block;margin:8px 0}.mobile-bottom{position:fixed;bottom:0;left:0;right:0;z-index:22;display:flex;justify-content:space-around;align-items:center;height:66px;background:#fff;border-top:1px solid #dae5f3;box-shadow:0 -6px 18px #001b3f10}.mobile-bottom button{border:0;background:transparent;color:#415977;display:flex;flex-direction:column;align-items:center;gap:1px;font-weight:750;font-size:11px}.mobile-bottom button span{font-size:22px}.mobile-bottom button.active{color:#135aff}}
+.pill.published{background:#dcfce7;color:#166534;border:1px solid #bbf7d0}.pill.ready{background:#e0e7ff;color:#3730a3;border:1px solid #c7d2fe}.catalog-links{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 2px}.catalog-links a{display:inline-flex;align-items:center;justify-content:center;border:1px solid #b8d9fd;background:#eef6ff;color:#114fa5;padding:8px 11px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:750;min-height:40px}.catalog-links a:hover{background:#dceeff}.catalog-feature{font-size:11px;color:#735529;font-weight:700;margin-left:6px}.catalog-error{grid-column:1/-1;padding:22px;border:1px solid #d8e3ef;background:white;border-radius:16px;text-align:center;color:#52657e}.catalog-error p{margin:0 0 12px}.catalog-error button{border:0;background:#125ed1;color:#fff;border-radius:10px;padding:11px 17px;font-weight:700;cursor:pointer}.tabs{overflow-x:auto;scrollbar-width:thin}.tab{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -48,7 +49,7 @@ dialog{border:none;padding:0;border-radius:25px;box-shadow:0 25px 100px #001c4e7
 <section id="catalogo" aria-label="Catálogo de aplicativos">
 <div class="search-row"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="Buscar aplicativos" placeholder="Buscar aplicativo ou categoria..."></label><span>Catálogo XIXO Apps</span></div>
 <div class="tabs" id="tabs" role="group" aria-label="Filtrar aplicativos">
-<button class="tab active" data-filter="todos">Todos</button><button class="tab" data-filter="teste">Em teste</button><button class="tab" data-filter="desenvolvimento">Em desenvolvimento</button><button class="tab" data-filter="musica">Música</button><button class="tab" data-filter="negocios">Negócios</button><button class="tab" data-filter="outros">Outros</button></div>
+<button class="tab active" data-filter="todos">Todos</button><button class="tab" data-filter="publicado">Disponíveis</button><button class="tab" data-filter="teste">Em teste</button><button class="tab" data-filter="pronto">Em breve</button><button class="tab" data-filter="desenvolvimento">Em desenvolvimento</button><button class="tab" data-filter="musica">Música</button><button class="tab" data-filter="negocios">Negócios</button><button class="tab" data-filter="outros">Outros</button></div>
 <div class="section-title"><div><h2 id="resultsTitle">Conheça nossos aplicativos</h2><p>Selecione um aplicativo para saber mais.</p></div><span class="count" id="counter"></span></div>
 <div class="cards" id="cards" aria-live="polite"></div></section>
 <section id="testar" class="beta-banner"><div><h2>🚀 Seja um dos primeiros a testar</h2><p>Participe dos próximos testes, experimente recursos e nos ajude com sugestões e melhorias.</p></div><button id="betaOpen">Quero participar →</button></section>
@@ -60,31 +61,61 @@ dialog{border:none;padding:0;border-radius:25px;box-shadow:0 25px 100px #001c4e7
 <dialog id="betaDialog"><div class="modal-inner"><div class="modal-title"><h2>Seja um testador XIXO Apps</h2><button class="close" aria-label="Fechar" onclick="document.getElementById('betaDialog').close()">×</button></div><p class="modal-desc">Preencha os dados para preparar sua solicitação de participação nos testes. O envio é feito pelo seu aplicativo de e-mail.</p>
 <form class="beta-form" id="betaForm"><label for="betaName">Seu nome</label><input id="betaName" required maxlength="80" placeholder="Como podemos chamar você?"><label for="betaEmail">Seu e-mail</label><input type="email" id="betaEmail" required placeholder="seuemail@exemplo.com"><label for="betaApp">Aplicativo de interesse</label><select id="betaApp"><option>Qualquer aplicativo em teste</option></select><button class="primary" type="submit">Preparar e-mail de inscrição ↗</button></form><p class="tiny">Este site não armazena suas respostas. A participação depende de convite e disponibilidade de vagas. O envio do e-mail não garante acesso.</p></div></dialog>
 <script>
-const apps=[
-{id:"organista",name:"Organista Estudos CCB",category:"Música e estudos",group:"musica",status:"teste",image:"organista-estudos-ccb.webp",desc:"Estudo de hinos, partituras, métodos e recursos para organistas.",note:"Versão de teste interno no Google Play. O acesso depende de convite e cadastro do seu e-mail."},
-{id:"hinos",name:"CCB Hinos Play",category:"Música e estudos",group:"musica",status:"desenvolvimento",image:"ccb-hinos-play.webp",desc:"Reprodução e acompanhamento de hinos e exercícios musicais.",note:"Em preparação. Ainda não há download público confirmado."},
-{id:"metal",name:"Metal Academy PRO",category:"Educação musical",group:"musica",status:"desenvolvimento",image:"metal-academy-pro.png",desc:"Estudo progressivo de instrumentos de metais, escalas e exercícios.",note:"Projeto em desenvolvimento, sujeito a ajustes."},
-{id:"escalas",name:"Escalas Play PRO",category:"Educação musical",group:"musica",status:"desenvolvimento",image:"escalas-play-pro.webp",desc:"Escalas e arpejos com estudo progressivo e partitura dinâmica.",note:"Projeto em desenvolvimento, sujeito a ajustes."},
-{id:"agenda",name:"Agenda Connect PRO",category:"Gestão de negócios",group:"negocios",status:"desenvolvimento",image:"agenda-connect-pro.webp",desc:"Agenda de serviços, profissionais e agendamentos com foco em praticidade.",note:"Sistema em desenvolvimento e testes; disponibilidade pública a confirmar."},
-{id:"barber",name:"Barber Connect",category:"Gestão de barbearias",group:"negocios",status:"desenvolvimento",image:"barber-connect.webp",desc:"Agenda e organização de serviços para barbeiros e barbearias.",note:"Sistema em desenvolvimento e testes; disponibilidade pública a confirmar."},
-{id:"rota",name:"Rota Connect",category:"Entregas e logística",group:"negocios",status:"desenvolvimento",image:"rota-connect-novo.webp",desc:"Conectando negócios e entregadores com soluções de logística.",note:"Plataforma em desenvolvimento; disponibilidade pública a confirmar."},
-{id:"arabian",name:"Arabian Gold",category:"Catálogo e vendas",group:"negocios",status:"desenvolvimento",image:"arabian-gold.webp",desc:"Catálogo de perfumes, produtos e recursos para revendedores.",note:"Projeto de catálogo em evolução; solicite informações sobre o acesso."},
-{id:"trader",name:"XIXO Trader AI PRO",category:"Ferramentas financeiras",group:"outros",status:"desenvolvimento",image:"xixo-trader-pro.png",desc:"Ferramentas de análise e simulação financeira.",note:"Projeto experimental; não garante resultados e não está indicado como disponível ao público."},
-{id:"mapa",name:"Mapa Congregacional",category:"Mapas e utilidades",group:"outros",status:"desenvolvimento",image:"mapa-congregacional-ccb.webp",desc:"Busca de localidades e informações úteis para visitantes.",note:"Projeto em desenvolvimento; dados e disponibilidade ainda em validação."}
-];
+const API_URL="https://rqzhpgevzmfkdpakkyaf.supabase.co/rest/v1/xixo_catalog_apps";
+const PUBLIC_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJxemhwZ2V2em1ma2RwYWtreWFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2NzM2MTQsImV4cCI6MjExNDI0OTYxNH0._ggKcN7CzaMW6vcLaEJv0yTnit95I3rhsiUGEMvyp8k";
+let apps=[],loading=true,catalogError=false;
 const $=id=>document.getElementById(id); let filter="todos";
-function statusInfo(s){return s==="teste"?["Em teste interno","beta"]:["Em desenvolvimento","dev"]}
-function makeCard(a){let [label,cls]=statusInfo(a.status);let ico=a.image?`<img src="assets/${a.image}" alt="Logo ${a.name}" loading="lazy">`:`<span aria-hidden="true">${a.icon}</span>`;return `<article class="card"><div class="cardtop"><div class="appico ${a.image?"logo":"letter"} ${a.id==="barber"?"barber":""}">${ico}</div><div><h3>${a.name}</h3><span class="pill ${cls}">${label}</span></div></div><p>${a.desc}</p><div class="card-bottom"><span class="category">${a.category}</span><button class="smallbtn" data-id="${a.id}" aria-label="Ver detalhes de ${a.name}">Ver detalhes ↗</button></div></article>`}
-function update(){const term=$("search").value.trim().toLocaleLowerCase("pt-BR");const rows=apps.filter(a=>(filter==="todos"||a.status===filter||a.group===filter)&&(a.name+" "+a.category+" "+a.desc).toLocaleLowerCase("pt-BR").includes(term));$("cards").innerHTML=rows.length?rows.map(makeCard).join(""):`<div class="empty">Nenhum aplicativo encontrado. Experimente outra busca.</div>`;$("counter").textContent=`${rows.length} ${rows.length===1?"aplicativo":"aplicativos"}`;$("resultsTitle").textContent=filter==="teste"?"Aplicativos em teste":filter==="desenvolvimento"?"Em desenvolvimento":filter==="todos"?"Conheça nossos aplicativos":`Aplicativos · ${filter==="musica"?"Música":filter==="negocios"?"Negócios":"Outros"}`;}
+const statuses={desenvolvimento:["Em desenvolvimento","dev"],teste:["Em teste","beta"],pronto:["Em breve","ready"],publicado:["Disponível","published"]};
+const rank={publicado:0,teste:1,pronto:2,desenvolvimento:3};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function statusInfo(s){return statuses[s]||statuses.desenvolvimento}
+function safeHttps(v){try{const u=new URL(v);return u.protocol==="https:"&&!u.username&&!u.password?u.href:""}catch{return ""}}
+function imageUrl(v){return /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(v||"")?"assets/"+encodeURIComponent(v):safeHttps(v)}
+function linkButtons(a){const links=[a.download_enabled&&a.download_url?["Baixar aplicativo",safeHttps(a.download_url)]:null,a.play_url?["Google Play",safeHttps(a.play_url)]:null,a.ios_url?["App Store",safeHttps(a.ios_url)]:null].filter(x=>x&&x[1]);return links.length?'<div class="catalog-links">'+links.map(([label,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>').join("")+"</div>":""}
+function makeCard(a){
+ const [label,cls]=statusInfo(a.status),src=imageUrl(a.image),logo=src?'<img src="'+esc(src)+'" alt="Logo '+esc(a.name)+'" loading="lazy">':'<span aria-hidden="true">'+esc(a.name.slice(0,1))+'</span>';
+ return '<article class="card"><div class="cardtop"><div class="appico '+(src?"logo":"letter")+(a.id==="barber"?" barber":"")+'">'+logo+'</div><div><h3>'+esc(a.name)+'</h3><span class="pill '+cls+'">'+label+'</span>'+(a.featured?'<span class="catalog-feature">Destaque</span>':'')+'</div></div><p>'+esc(a.description)+'</p><div class="card-bottom"><span class="category">'+esc(a.category)+'</span><button class="smallbtn" data-id="'+esc(a.id)+'" aria-label="Ver detalhes de '+esc(a.name)+'">Ver detalhes ↗</button></div>'+linkButtons(a)+'</article>';
+}
+function update(){
+ const term=$("search").value.trim().toLocaleLowerCase("pt-BR");
+ const rows=apps.filter(a=>(filter==="todos"||a.status===filter||a.category_group===filter)&&(a.name+" "+a.category+" "+a.description).toLocaleLowerCase("pt-BR").includes(term));
+ $("counter").textContent=loading||catalogError?"":rows.length+" "+(rows.length===1?"aplicativo":"aplicativos");
+ const title={todos:"Conheça nossos aplicativos",publicado:"Aplicativos disponíveis",teste:"Aplicativos em teste",pronto:"Em breve",desenvolvimento:"Em desenvolvimento",musica:"Aplicativos · Música",negocios:"Aplicativos · Negócios",outros:"Aplicativos · Outros"};
+ $("resultsTitle").textContent=title[filter]||title.todos;
+ $("cards").innerHTML=loading?'<div class="catalog-error" role="status"><p>Carregando catálogo…</p></div>':catalogError?'<div class="catalog-error" role="alert"><p>O catálogo está temporariamente indisponível. Tente novamente em instantes.</p><button data-retry="true">Tentar novamente</button></div>':rows.length?rows.map(makeCard).join(""):'<div class="empty">Nenhum aplicativo encontrado. Experimente outra busca.</div>';
+}
+function updateBetaOptions(){
+ const select=$("betaApp");select.replaceChildren();
+ const first=document.createElement("option");first.textContent="Qualquer aplicativo em teste";select.append(first);
+ apps.filter(a=>a.status!=="publicado").forEach(a=>{const o=document.createElement("option");o.textContent=a.name;select.append(o)});
+}
+async function loadCatalog(){
+ loading=true;catalogError=false;update();
+ try{
+  const res=await fetch(API_URL+"?select=id,name,category,category_group,status,image,description,note,visible,featured,position,download_enabled,download_url,play_url,ios_url,detail_url&visible=eq.true",{headers:{apikey:PUBLIC_KEY,Authorization:"Bearer "+PUBLIC_KEY},cache:"no-store"});
+  if(!res.ok)throw Error("Catálogo indisponível");
+  const data=await res.json();if(!Array.isArray(data))throw Error("Resposta inválida");
+  apps=data.filter(a=>a.visible===true&&typeof a.name==="string"&&typeof a.description==="string"&&statuses[a.status]).sort((a,b)=>rank[a.status]-rank[b.status]||Number(b.featured)-Number(a.featured)||a.position-b.position||a.id.localeCompare(b.id));
+  updateBetaOptions();
+ }catch{apps=[];catalogError=true;updateBetaOptions()}
+ finally{loading=false;update()}
+}
 $("tabs").addEventListener("click",e=>{const btn=e.target.closest("[data-filter]");if(!btn)return;filter=btn.dataset.filter;document.querySelectorAll(".tab[data-filter]").forEach(b=>b.classList.toggle("active",b===btn));update()});
 $("search").addEventListener("input",update);
-$("cards").addEventListener("click",e=>{const btn=e.target.closest("[data-id]");if(!btn)return;const a=apps.find(a=>a.id===btn.dataset.id);if(a.id==="barber"){location.href="barber-connect.html";return;} $("detailTitle").textContent=a.name;$("detailStatus").innerHTML=`<span class="pill ${statusInfo(a.status)[1]}">${statusInfo(a.status)[0]}</span>`;$("detailDescription").textContent=a.desc;$("detailNote").textContent=a.note;$("detailAction").onclick=()=>{ $("details").close();openBeta(a.name) };$("details").showModal()});
+$("cards").addEventListener("click",e=>{
+ if(e.target.closest("[data-retry]")){loadCatalog();return}
+ const btn=e.target.closest("[data-id]");if(!btn)return;const a=apps.find(a=>a.id===btn.dataset.id);if(!a)return;
+ if(a.detail_url==="barber-connect.html"){location.href="barber-connect.html";return;}
+ $("detailTitle").textContent=a.name;$("detailStatus").innerHTML='<span class="pill '+statusInfo(a.status)[1]+'">'+statusInfo(a.status)[0]+'</span>';$("detailDescription").textContent=a.description;$("detailNote").textContent=a.note;
+ const action=$("detailAction");action.textContent=a.status==="publicado"?"Solicitar informações":"Quero testar";
+ action.onclick=()=>{$("details").close();if(a.status==="publicado"){location.href="mailto:xixolojaapps@gmail.com?subject="+encodeURIComponent("Informações - "+a.name)}else openBeta(a.name)};
+ $("details").showModal();
+});
 function openBeta(name){$("betaApp").value=name||"Qualquer aplicativo em teste";$("betaDialog").showModal()}
 $("betaOpen").onclick=()=>openBeta();
-apps.forEach(a=>{const o=document.createElement("option");o.textContent=a.name;$("betaApp").append(o)});
-$("betaForm").addEventListener("submit",e=>{e.preventDefault();const name=$("betaName").value.trim(),email=$("betaEmail").value.trim(),app=$("betaApp").value;if(!name||!email)return;const subject=encodeURIComponent("Interesse em teste - "+app);const body=encodeURIComponent(`Olá, equipe XIXO Apps!\\n\\nTenho interesse em participar de testes.\nNome: ${name}\nE-mail Google para convite: ${email}\nAplicativo: ${app}\n\nAguardo orientações.`);location.href=`mailto:xixolojaapps@gmail.com?subject=${subject}&body=${body}`});
+$("betaForm").addEventListener("submit",e=>{e.preventDefault();const name=$("betaName").value.trim(),email=$("betaEmail").value.trim(),app=$("betaApp").value;if(!name||!email)return;const subject=encodeURIComponent("Interesse em teste - "+app);const body=encodeURIComponent("Olá, equipe XIXO Apps!\n\nTenho interesse em participar de testes.\nNome: "+name+"\nE-mail Google para convite: "+email+"\nAplicativo: "+app+"\n\nAguardo orientações.");location.href="mailto:xixolojaapps@gmail.com?subject="+subject+"&body="+body});
 $("menuButton").onclick=()=>{const open=$("header").classList.toggle("open");$("menuButton").setAttribute("aria-expanded",open?"true":"false")};
 document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>$("header").classList.remove("open")));
-$("year").textContent=new Date().getFullYear();update();
+$("year").textContent=new Date().getFullYear();loadCatalog();
 </script>
 </body></html>
